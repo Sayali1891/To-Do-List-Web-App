@@ -1,0 +1,45 @@
+const addBtn = document.getElementById('add-btn');
+const taskInput = document.getElementById('task-input');
+const taskList = document.getElementById('task-list');
+
+addBtn.addEventListener('click', addTask);
+
+function addTask() {
+  const taskText = taskInput.value.trim();
+
+  if (taskText === '') {
+    alert('Please enter a task!');
+    return;
+  }
+
+  const li = document.createElement('li');
+  li.className = 'task-item';
+
+  const taskSpan = document.createElement('span');
+  taskSpan.textContent = taskText;
+
+  const actions = document.createElement('div');
+  actions.className = 'task-actions';
+
+  const completeBtn = document.createElement('button');
+  completeBtn.textContent = '✓';
+  completeBtn.className = 'complete-btn';
+  completeBtn.onclick = () => {
+    li.classList.toggle('completed');
+  };
+
+  const deleteBtn = document.createElement('button');
+  deleteBtn.textContent = '🗑';
+  deleteBtn.className = 'delete-btn';
+  deleteBtn.onclick = () => {
+    li.remove();
+  };
+
+  actions.appendChild(completeBtn);
+  actions.appendChild(deleteBtn);
+  li.appendChild(taskSpan);
+  li.appendChild(actions);
+  taskList.appendChild(li);
+
+  taskInput.value = '';
+}
